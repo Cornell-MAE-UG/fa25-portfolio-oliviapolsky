@@ -2,9 +2,19 @@
 layout: project
 title: Fluid-Mechanical Dissection
 published : True
-description: 
-technologies: 
+description: A team analysis of how water moves through a Keurig coffee maker, for MAE 3230
+technologies: [Fluid Mechanics, Design Analysis]
 image: 
 ---
 
-We are dissecting a coffee machine
+<h2>Project Summary</h2>
+
+<p>For the MAE 3230 fluid mechanical dissection, I worked with Kate Collard, Kathryn Moskal, Constance Argenson, and Charlotte Huber to take apart a Keurig coffee maker and analyze how it works as a fluid system. We traced the water's path from the reservoir through the diaphragm pump, heating chamber, solenoid valve, and needle, and modeled the flow using the extended Bernoulli equation, continuity, and the Darcy Weisbach relation for viscous losses. All five of us worked on the dissection and analysis together, talking through how the machine functions. Within that, I also focused on taking measurements and examining how tube diameter affects other parameters, including what changing the diameter or other components would do to the overall design.</p>
+
+<h2>Video 1: Dissection</h2>
+
+<iframe width="315" height="560" src="https://www.youtube.com/embed/qLBL3v_mm3A" title="Keurig dissection video" allowfullscreen></iframe>
+
+<h2>Video 2: Analysis</h2>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ZSENMgkt6Io" title="Keurig analysis video" allowfullscreen></iframe>

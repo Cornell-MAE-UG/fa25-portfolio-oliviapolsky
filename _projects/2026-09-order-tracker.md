@@ -1,6 +1,7 @@
 ---
 layout: project
 title: Custom Order Tracking System
+published: false
 description: Digital order tracker built for a local ice cream and cake shop
 technologies: [Node.js, Express, React, Vite, Twilio API]
 image: /assets/images/order-tracker.png

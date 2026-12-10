@@ -1,0 +1,166 @@
+---
+layout: project
+title: Torque Wrench Design
+published: True
+description: Designing and analyzing a 600 in-lbf torque wrench with hand calculations and finite element analysis
+technologies: [Mechanics of Materials, Fracture and Fatigue, ANSYS, Autodesk Fusion]
+image:
+---
+
+## Project Summary
+
+**MAE 3270 Mechanics of Engineering Materials design project, completed with Constance Argenson.**
+
+We designed a non-ratcheting, 3/8 in drive, horizontally indicating torque wrench rated at 600 in-lbf. The handle was sized by hand using beam bending, fracture mechanics and fatigue, then checked with a finite element model in ANSYS. The CAD model was built in Autodesk Fusion.
+
+### Requirements
+
+- Deflection of at least 1 in at the load point at 600 in-lbf
+- Safety factor of 2 against yield or brittle failure
+- Safety factor of 2 against crack growth from a 0.04 in crack
+- Fatigue safety factor of 1.5 for fully reversed T = ±600 in-lbf at 10^5 cycles
+- Goals: low cost, good machinability, low weight, recyclable, corrosion resistant
+
+### Design at a glance
+
+| | |
+| :- | :- |
+| Material | AISI 6150 steel, oil quenched and tempered at 540 C |
+| Handle length from drive center to load point, L | 21 in |
+| Handle width (bending direction), h | 0.375 in |
+| Handle thickness, b | 0.625 in |
+| Drive | 3/8 in square, 0.5 in tall |
+| Deflection at 600 in-lbf | 1.07 in by hand, 1.15 in in FEM (requirement: at least 1 in) |
+| Weight | 1.43 lb |
+| Material cost | about $0.86 |
+
+## Part 1: Baseline Design
+
+The baseline is a provided design (M42 steel, L = 16 in, h = 0.45 in, b = 0.5 in, E = 32 Msi) used to learn the ANSYS workflow and to check the hand calculations. It does not meet the deflection or fracture requirements.
+
+### Hand calculation
+
+```
+F = M / L = 600 / 16 = 37.5 lbf
+I = b h^3 / 12 = (0.5)(0.45)^3 / 12 = 0.003797 in^4
+σ_max = 6M / (b h^2) = 6(600) / [(0.5)(0.45)^2] = 35,556 psi = 35.56 ksi
+δ = F L^3 / (3 E I) = (37.5)(16)^3 / [3(32×10^6)(0.003797)] = 0.421 in
+```
+
+At the outer surface of the bar, σ_y = 0 and τ = 0, so the maximum principal stress equals the bending stress: σ_1 = σ_x = 35.56 ksi.
+
+### Results: hand calculation vs FEM
+
+| Result | Hand calculation | FEM (ANSYS) |
+| :- | :-: | :-: |
+| Maximum principal stress, anywhere | 35.56 ksi | 101,040 psi (101 ksi) |
+| Deflection | 0.421 in | 0.462 in |
+| Force reaction | 37.5 lbf | 37.5 lbf |
+| Max normal stress in the bar, away from the corner | 35.56 ksi | 35.1 ksi |
+
+### How do the FEM and hand calculated maximum normal stresses compare?
+
+The FEM maximum principal stress is 101 ksi, much higher than the hand calculated 35.56 ksi. The peak is at the sharp inside corner where the drive meets the bar. The hand calculation treats the bar as a plain beam with no corner, while the FEM resolves the corner, and the stress there depends on the mesh size, so it is a numerical stress concentration and not the bending stress. Away from the corner, the FEM bar stress of 35.1 ksi is within about 1.3% of the hand calculation, which shows the model is set up correctly. It only disagrees at the corner peak.
+
+### How do the FEM and hand calculated displacements compare?
+
+The FEM displacement is 0.462 in and the hand calculation is 0.421 in, a difference of about 9.7%. The hand calculation assumes an ideal cantilever with a perfectly rigid support. The FEM includes the actual drive and clamp geometry, where the support holds only part of the drive, so the drive bends and rotates a little at the root and adds flexibility. That small rotation is multiplied by the length of the bar at the load point. Shear deformation is negligible for a bar this slender. The two values are close, so the FEM model gives a reasonable prediction of the overall displacement.
+
+## Part 2: Final Design
+
+### CAD model and key dimensions
+
+- Bar length from drive center to load point: L = 21 in (the bar starts 0.1875 in behind the drive center, so the total length is 21.1875 in)
+- Width in the bending direction, h = 0.375 in, the same as the drive so the drive sits flush
+- Thickness, b = 0.625 in
+- Drive: 3/8 in by 3/8 in square, 0.5 in tall, with the upper 0.4 in being the clamped region
+- Load point: 21 in from the drive center, force applied in the bending direction
+
+### Material: AISI 6150, oil quenched and tempered at 540 C
+
+Properties from Granta EduPack 2026 R1 (Level 3):
+
+| Property | Value |
+| :- | :- |
+| Young's modulus, E | 29.95 Msi |
+| Poisson's ratio | 0.29 |
+| Density | 0.2835 lb/in³ |
+| Yield strength | 139 to 171 ksi (139 ksi used, conservative) |
+| Tensile strength | 151 ksi (conservative) |
+| Fatigue strength, 10^7 cycles, R = -1 | 63.7 ksi (conservative) |
+| Fracture toughness | 33.7 ksi√in |
+| Price | 0.476 to 0.726 USD/lb |
+
+**Why this material:** it passes every requirement, it is among the cheapest options, and it machines better than titanium. We also compared AISI 4340 at 540 C (same weight, about 20% more expensive), 4340 at 650 C (lower strength, heavier), and Ti-6Al-4V annealed (about half the weight at 0.86 lb, but about $9 of material and harder to machine).
+
+### Hand calculation of the final design
+
+```
+F = M / L = 600 / 21 = 28.6 lbf
+σ_max = 6M / (b h^2) = 6(600) / [(0.625)(0.375)^2] = 40,960 psi = 41.0 ksi
+I = b h^3 / 12 = 0.002747 in^4
+δ = F L^3 / (3 E I) = (28.6)(21)^3 / [3(29.95×10^6)(0.002747)] = 1.07 in
+K_I = 1.12 σ_max √(π a) = 1.12(40,960)√(π(0.04)) = 16,300 psi√in
+```
+
+Safety factors, using the conservative Granta values:
+
+```
+X_O = S_u / σ_max = 151 / 41.0 = 3.7
+X_K = K_IC / K_I = 33.7 / 16.3 = 2.07
+X_S = S_f / σ_max = 63.7 / 41.0 = 1.56
+```
+
+| Check | Requirement | Result |
+| :- | :-: | :-: |
+| Load point deflection | at least 1.00 in | 1.07 in |
+| Strength safety factor | 2.0 | 3.7 |
+| Crack growth safety factor | 2.0 | 2.07 |
+| Fatigue safety factor | 1.5 | 1.56 |
+
+The design is limited by crack growth and fatigue together. The dimensions were rounded so that every requirement still passes at the worst end of each Granta range.
+
+### Loads and boundary conditions
+
+- **Boundary condition:** fixed support (Ux = Uy = Uz = 0) on the top 0.4 in of the 3/8 in square drive. This represents the socket holding the drive.
+- **Load:** a force of 28.571 lbf in the +Y direction on the free end face of the bar, at L = 21 in from the drive axis. This produces the rated torque, T = F·L = 600 in-lbf.
+
+### FEM results
+
+| Result | Hand calculation | FEM |
+| :- | :-: | :-: |
+| Maximum normal (principal) stress, anywhere | 41.0 ksi | 143,960 psi (about 144 ksi) at the sharp corner |
+| Normal stress along the bar, away from the corner | 41.0 ksi | about 39.8 ksi |
+| Load point deflection (Y) | 1.07 in | 1.151 in |
+| Reaction force | 28.6 lbf | 28.571 lbf |
+| Reaction moment | 600 in-lbf | 599.99 in-lbf |
+
+The peak is at the corner and depends on mesh size, so it is a singularity and not the real design stress. The deflection of 1.15 in meets the 1 in requirement, and the bar stress agrees with the hand calculation to within about 3%. In a real wrench, a fillet at the drive and bar junction would cap the corner stress at a finite value, and that is the first change we would make.
+
+### Weight, cost and environmental summary
+
+| Property | Value |
+| :- | :- |
+| Weight | 1.43 lb |
+| Cost | $0.86 |
+| Recyclability | Recyclable steel, with a recycled fraction of about 40% |
+| Machinability | Machining speed is about 46 sfm. It is an alloy steel, so it is best annealed and is harder to machine after quenching and tempering. |
+| Corrosion resistance | Acceptable in fresh water, limited use in salt water. Slightly susceptible to stress corrosion cracking, so a coating or plating would be needed in service. |
+
+## Reflection
+
+**What other environmental, economic, safety or aesthetic factors would you consider?**
+
+For environmental factors, I would consider the manufacturing process and how much heat and energy it takes. I would also look into how the material is recycled after use. For economic factors, I would consider the cost of materials, the cost of manufacturing, the heat treatment costs, and the cost of entering a competitive market. For safety, I would test the wrench to see whether it can withstand repeated loading without fatigue failure or permanent deformation. For aesthetics, I would consider the overall proportions of the wrench, the grip, and the surface finish.
+
+**What additional information, knowledge, and skills would you need?**
+
+I would need real fatigue data at the actual surface finish and stress ratio, not just handbook values, plus standards for torque wrench accuracy and calibration. I would also need knowledge of heat treatment and residual stress, how to design the indicator bar and scale, tolerance and manufacturing process planning, supply chain costs, and how to run physical tests to validate the FEM.
+
+**Beyond Google and AI, how would you acquire that knowledge?**
+
+I would learn from experienced mechanical engineers, machinists, and materials specialists who have worked with similar tools and manufacturing processes. I would also consult engineering standards and technical references, such as ASTM and ISO standards for torque tools, ASM materials handbooks, and resources through the Cornell library and ASME. Lastly, I could build and test a prototype, measuring its deflection and torque accuracy under different loading conditions.
+
+**Why is lifelong learning essential for engineers?**
+
+Engineering requires continuously adapting to new materials, manufacturing processes, technologies, and industry standards. Understanding the calculations alone is not enough. Engineers also need to recognize the limitations of their assumptions and validate their designs in real-world conditions. This project showed that even a straightforward mechanical design involves several interconnected considerations, and new ones keep appearing.

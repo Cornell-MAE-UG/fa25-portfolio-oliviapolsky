@@ -4,7 +4,7 @@ title: Torque Wrench Design
 published: True
 description: Designing and analyzing a 600 in-lbf torque wrench with hand calculations and finite element analysis
 technologies: [Mechanics of Materials, Fracture and Fatigue, ANSYS, Autodesk Fusion]
-image:
+image: /assets/images/CADdimensions1.jpeg
 ---
 
 ## Project Summary
@@ -70,6 +70,10 @@ The FEM displacement is 0.462 in and the hand calculation is 0.421 in, a differe
 
 ### CAD model and key dimensions
 
+![CAD model with dimensions]({{ site.baseurl }}/assets/images/CADdimensions1.jpeg)
+
+![CAD model with dimensions, second view]({{ site.baseurl }}/assets/images/CADdimensions2.jpeg)
+
 - Bar length from drive center to load point: L = 21 in (the bar starts 0.1875 in behind the drive center, so the total length is 21.1875 in)
 - Width in the bending direction, h = 0.375 in, the same as the drive so the drive sits flush
 - Thickness, b = 0.625 in
@@ -122,10 +126,20 @@ The design is limited by crack growth and fatigue together. The dimensions were 
 
 ### Loads and boundary conditions
 
+![Loads and boundary conditions]({{ site.baseurl }}/assets/images/LoadsandBoundaryConditions1.png)
+
+![Fixed support on the drive]({{ site.baseurl }}/assets/images/LoadsandBoundaryConditions2.png)
+
+![Force applied at the end of the bar]({{ site.baseurl }}/assets/images/LoadsandBoundaryConditions3.png)
+
 - **Boundary condition:** fixed support (Ux = Uy = Uz = 0) on the top 0.4 in of the 3/8 in square drive. This represents the socket holding the drive.
 - **Load:** a force of 28.571 lbf in the +Y direction on the free end face of the bar, at L = 21 in from the drive axis. This produces the rated torque, T = F·L = 600 in-lbf.
 
 ### FEM results
+
+![Stress contour plot]({{ site.baseurl }}/assets/images/ContourPlot1.png)
+
+![Stress contour plot, second view]({{ site.baseurl }}/assets/images/ContourPlot2.png)
 
 | Result | Hand calculation | FEM |
 | :- | :-: | :-: |

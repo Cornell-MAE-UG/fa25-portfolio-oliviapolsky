@@ -84,3 +84,94 @@ I = b h^3 / 12 = (0.5)(0.45)^3 / 12 = 0.003797 in^4
 <tr><td>Yield strength</td><td>139 to 171 ksi (139 ksi used, conservative)</td></tr>
 <tr><td>Tensile strength</td><td>151 ksi (conservative)</td></tr>
 <tr><td>Fatigue strength, 10^7 cycles, R = -1</td><td>63.7 ksi (conservative)</td></tr>
+<tr><td>Fracture toughness</td><td>33.7 ksi√in</td></tr>
+<tr><td>Price</td><td>0.476 to 0.726 USD/lb</td></tr>
+</table>
+
+<p><b>Why this material:</b> it passes every requirement, it is among the cheapest options, and it machines better than titanium. We also compared AISI 4340 at 540 C (same weight, about 20% more expensive), 4340 at 650 C (lower strength, heavier), and Ti-6Al-4V annealed (about half the weight at 0.86 lb, but about $9 of material and harder to machine).</p>
+
+<p><b>Hand calculation of the final design</b></p>
+
+<pre>
+F = M / L = 600 / 21 = 28.6 lbf
+σ_max = 6M / (b h^2) = 6(600) / [(0.625)(0.375)^2] = 40,960 psi = 41.0 ksi
+I = b h^3 / 12 = 0.002747 in^4
+δ = F L^3 / (3 E I) = (28.6)(21)^3 / [3(29.95×10^6)(0.002747)] = 1.07 in
+K_I = 1.12 σ_max √(π a) = 1.12(40,960)√(π(0.04)) = 16,300 psi√in
+
+X_O = S_u / σ_max = 151 / 41.0 = 3.7
+X_K = K_IC / K_I = 33.7 / 16.3 = 2.07
+X_S = S_f / σ_max = 63.7 / 41.0 = 1.56
+</pre>
+
+<table border="1" cellpadding="8" style="border-collapse:collapse;">
+<tr><th>Check</th><th>Requirement</th><th>Result</th></tr>
+<tr><td>Load point deflection</td><td>at least 1.00 in</td><td>1.07 in</td></tr>
+<tr><td>Strength safety factor</td><td>2.0</td><td>3.7</td></tr>
+<tr><td>Crack growth safety factor</td><td>2.0</td><td>2.07</td></tr>
+<tr><td>Fatigue safety factor</td><td>1.5</td><td>1.56</td></tr>
+</table>
+
+<p>The design is limited by crack growth and fatigue together. The dimensions were rounded so that every requirement still passes at the worst end of each Granta range.</p>
+
+<p><b>3. Loads and boundary conditions</b></p>
+
+<p>Boundary condition: fixed support (Ux = Uy = Uz = 0) on the top 0.4 in of the 3/8 in square drive. This represents the socket holding the drive.</p>
+
+<p>Load: a force of 28.571 lbf in the +Y direction on the free end face of the bar, at L = 21 in from the drive axis. This produces the rated torque, T = F·L = 600 in-lbf.</p>
+
+<img src="{{ site.baseurl }}/assets/images/LoadsandBoundaryConditions1.png" alt="Loads and boundary conditions" style="max-width:100%;">
+
+<img src="{{ site.baseurl }}/assets/images/LoadsandBoundaryConditions2.png" alt="Fixed support on the drive" style="max-width:100%;">
+
+<img src="{{ site.baseurl }}/assets/images/LoadsandBoundaryConditions3.png" alt="Force applied at the end of the bar" style="max-width:100%;">
+
+<p><b>4. Contour plot of maximum normal stress from FEM</b></p>
+
+<p>Maximum principal stress near the drive. The peak value of 143,960 psi occurs at the sharp inside corner where the drive meets the bar. The stress there depends on mesh size, so it is a singularity and not a true design stress. Away from the corner, the bar carries about 40 ksi.</p>
+
+<img src="{{ site.baseurl }}/assets/images/ContourPlot1.png" alt="Stress contour plot" style="max-width:100%;">
+
+<img src="{{ site.baseurl }}/assets/images/ContourPlot2.png" alt="Stress contour plot, second view" style="max-width:100%;">
+
+<p><b>5. FEM results summary</b></p>
+
+<table border="1" cellpadding="8" style="border-collapse:collapse;">
+<tr><th>Result</th><th>Hand calculation</th><th>FEM value</th></tr>
+<tr><td>Maximum normal (principal) stress, anywhere</td><td>41.0 ksi</td><td>143,960 psi (about 144 ksi), at the sharp corner</td></tr>
+<tr><td>Normal stress along the bar, away from the corner</td><td>41.0 ksi</td><td>about 39.8 ksi</td></tr>
+<tr><td>Load point deflection (Y)</td><td>1.07 in</td><td>1.151 in</td></tr>
+<tr><td>Reaction force</td><td>28.6 lbf</td><td>28.571 lbf</td></tr>
+<tr><td>Reaction moment</td><td>600 in-lbf</td><td>599.99 in-lbf</td></tr>
+</table>
+
+<p>The peak is at the corner and depends on mesh size, so it is a singularity and not the real design stress. The deflection of 1.15 in meets the 1 in requirement, and the bar stress agrees with the hand calculation to within about 3%. In a real wrench, a fillet at the drive and bar junction would cap the corner stress at a finite value, and that is the first change we would make.</p>
+
+<p><b>6. Weight, cost, and environmental summary</b></p>
+
+<table border="1" cellpadding="8" style="border-collapse:collapse;">
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Weight</td><td>1.43 lb</td></tr>
+<tr><td>Cost</td><td>$0.86</td></tr>
+<tr><td>Recyclability</td><td>Recyclable steel, with a recycled fraction of about 40%</td></tr>
+<tr><td>Machinability</td><td>Machining speed is about 46 sfm. It is an alloy steel, so it is best annealed and is harder to machine after quenching and tempering.</td></tr>
+<tr><td>Corrosion resistance</td><td>Acceptable in fresh water, limited use in salt water. Slightly susceptible to stress corrosion cracking, so a coating or plating would be needed in service.</td></tr>
+</table>
+
+<h3>5.2.2 Reflection</h3>
+
+<p><b>1. What other environmental, economic, safety or aesthetic factors would you consider?</b></p>
+
+<p>For environmental factors, I would consider the manufacturing process and how much heat and energy it takes. I would also look into how the material is recycled after use. For economic factors, I would consider the cost of materials, the cost of manufacturing, the heat treatment costs, and the cost of entering a competitive market. For safety, I would test the wrench to see whether it can withstand repeated loading without fatigue failure or permanent deformation. For aesthetics, I would consider the overall proportions of the wrench, the grip, and the surface finish.</p>
+
+<p><b>2. What additional information, knowledge, and skills would you need?</b></p>
+
+<p>I would need real fatigue data at the actual surface finish and stress ratio, not just handbook values, plus standards for torque wrench accuracy and calibration. I would also need knowledge of heat treatment and residual stress, how to design the indicator bar and scale, tolerance and manufacturing process planning, supply chain costs, and how to run physical tests to validate the FEM.</p>
+
+<p><b>3. Beyond Google and AI, how would you acquire that knowledge?</b></p>
+
+<p>I would learn from experienced mechanical engineers, machinists, and materials specialists who have worked with similar tools and manufacturing processes. I would also consult engineering standards and technical references, such as ASTM and ISO standards for torque tools, ASM materials handbooks, and resources through the Cornell library and ASME. Lastly, I could build and test a prototype, measuring its deflection and torque accuracy under different loading conditions.</p>
+
+<p><b>4. Why is lifelong learning essential for engineers?</b></p>
+
+<p>Engineering requires continuously adapting to new materials, manufacturing processes, technologies, and industry standards. Understanding the calculations alone is not enough. Engineers also need to recognize the limitations of their assumptions and validate their designs in real-world conditions. This project showed that even a straightforward mechanical design involves several interconnected considerations, and new ones keep appearing.</p>

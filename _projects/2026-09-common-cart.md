@@ -1,6 +1,7 @@
 ---
 layout: project
 title: Common Cart
+published: false
 description: Roommate grocery coordination and expense splitting app
 technologies: [React Native, Expo, Product Design, User Research]
 image: /assets/images/common-cart.png

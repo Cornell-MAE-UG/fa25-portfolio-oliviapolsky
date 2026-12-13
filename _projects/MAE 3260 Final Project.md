@@ -11,7 +11,6 @@ image:
 
 **MAE 3260 System Dynamics final group project**
 
-**My contribution:** I wrote the disturbance rejection analysis (the last section below) and checked the feedback control and steady state results against the model.
 
 ## Abstract
 
